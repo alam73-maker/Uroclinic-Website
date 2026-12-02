@@ -189,6 +189,7 @@ export async function initBooking() {
       const tierEl = q('[data-tier-done]');
       tierEl.textContent = `${t.tierLabel}: ${tierText(chosen)}`;
       tierEl.classList.toggle('is-vip', chosen.tier === 'vip');
+      window.dispatchEvent(new CustomEvent('uc:booked', { detail: { ref: res.ref, tier: chosen.tier, online: !!loc?.online, clinic: loc?.name_en } }));
       const icsLink = q<HTMLAnchorElement>('[data-ics]');
       icsLink.href = ics(chosen.starts_at, chosen.ends_at, res.ref);
       const wa = q<HTMLAnchorElement>('[data-wa]');
