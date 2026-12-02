@@ -56,7 +56,7 @@ export async function initBooking() {
   function summary() {
     document.querySelector<HTMLElement>('[data-sum="location"]')!.textContent = loc ? locName(loc) : t.notChosen;
     document.querySelector<HTMLElement>('[data-sum="date"]')!.textContent = slot ? fmt(lang, slot.starts_at, { weekday: 'long', day: 'numeric', month: 'long' }) : day ? fmtKey(lang, day, { weekday: 'long', day: 'numeric', month: 'long' }) : t.notChosen;
-    document.querySelector<HTMLElement>('[data-sum="time"]')!.textContent = slot ? `${fmtTime(lang, slot.starts_at)}${slot.tier === 'vip' ? ' · VIP' : ''}` : t.notChosen;
+    document.querySelector<HTMLElement>('[data-sum="time"]')!.textContent = slot ? `${fmtTime(lang, slot.starts_at)}${loc?.online ? '' : slot.tier === 'vip' ? ` · VIP · ${t.priceVip}` : ` · ${t.priceNormal}`}` : t.notChosen;
     document.querySelector<HTMLElement>('[data-sum="location"]')!.classList.toggle('is-set', !!loc);
     document.querySelector<HTMLElement>('[data-sum="date"]')!.classList.toggle('is-set', !!(slot || day));
     document.querySelector<HTMLElement>('[data-sum="time"]')!.classList.toggle('is-set', !!slot);
@@ -129,7 +129,7 @@ export async function initBooking() {
     if (!loc?.online) list.forEach((s) => groups[s.tier === 'vip' ? 0 : 1][3].push(s));
     fill(box, groups.filter(([, , , g]) => g.length).map(([tier, label, note, g]) =>
       h('div', { class: `time-group tg-${tier}` },
-        h('p', { class: 'time-label' }, tier === 'vip' ? h('span', { class: 'tier-badge' }, label) : label),
+        h('p', { class: 'time-label' }, tier === 'vip' ? h('span', { class: 'tier-badge' }, label) : label, tier === 'online' ? null : h('span', { class: 'tier-price' }, tier === 'vip' ? t.priceVip : t.priceNormal)),
         note ? h('p', { class: 'time-note' }, note) : null,
         h('div', { class: 'time-grid' }, g.map((s) => h('button', {
           type: 'button', class: 'time' + (slot?.id === s.id ? ' is-selected' : ''), 'aria-pressed': String(slot?.id === s.id),
@@ -139,7 +139,7 @@ export async function initBooking() {
 
   function tierText(s: Slot) {
     if (loc?.online) return t.onlineLabel;
-    return s.tier === 'vip' ? t.vipBadge : `${t.tierNormal} · ${t.normalNote}`;
+    return s.tier === 'vip' ? `${t.vipBadge} · ${t.feeLabel}: ${t.priceVip}` : `${t.tierNormal} · ${t.feeLabel}: ${t.priceNormal} · ${t.normalNote}`;
   }
 
   async function loadData() {

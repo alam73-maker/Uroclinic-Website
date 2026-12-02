@@ -177,3 +177,6 @@ html[dir='rtl'] .field input[dir='ltr'] { text-align: right; }
 .tier-done { margin-top: 1rem; font-weight: 600; color: var(--hx-deep); }
 .tier-done.is-vip { color: var(--hx-teal-ink); }
 .loc--intl[hidden] { display: none; }
+
+.time-label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.tier-price { font-weight: 700; font-size: .9375rem; color: var(--hx-deep); white-space: nowrap; }
