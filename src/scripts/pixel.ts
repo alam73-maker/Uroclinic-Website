@@ -1,6 +1,6 @@
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown };
 
-const ID = (import.meta.env.PUBLIC_META_PIXEL_ID as string | undefined) || '';
+const ID = (import.meta.env.PUBLIC_META_PIXEL_ID as string | undefined) || '1142273998704040';
 
 declare global { interface Window { fbq?: Fbq; _fbq?: Fbq } }
 
@@ -35,7 +35,7 @@ if (ID) {
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    const href = a.getAttribute('href') || '';
+    const href = a.getAttribute('href') || '1142273998704040';
     if (href.startsWith('tel:')) track('Contact', { method: 'phone', page });
     else if (/wa\.me|whatsapp/i.test(href)) track('Contact', { method: 'whatsapp', page });
     else if (/\/appointments\/?(\?|$)/.test(href) && !location.pathname.includes('appointments')) track('Lead', { content_name: 'book_button', page, online: href.includes('type=online') });
