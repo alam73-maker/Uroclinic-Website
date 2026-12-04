@@ -91,7 +91,7 @@ export const demoApi: AdminApi = {
     const slot = st.slots.find((s) => s.id === input.slot_id);
     if (!slot || slot.status === 'blocked' || Date.parse(slot.starts_at) < now + 30 * 60e3 || activeCount(st, slot.id) >= (slot.capacity ?? 2)) throw new BookingError('slot_unavailable');
     if (st.bookings.some((b) => b.slot_id === slot.id && b.phone === phone && b.status !== 'cancelled')) throw new BookingError('too_many_bookings');
-    const ref = 'UC-' + Math.random().toString(16).slice(2, 8).toUpperCase().padEnd(6, '0');
+    let ref = ''; do { ref = String(1000 + Math.floor(Math.random() * 9000)); } while (st.bookings.some((x) => x.ref === ref));
     st.bookings.push({
       id: uid(), ref, slot_id: slot.id, location_id: slot.location_id, starts_at: slot.starts_at, patient_name: name, phone,
       visit_type: input.visit_type, lang: input.lang, how_heard: input.how_heard, utm_source: input.utm_source, utm_medium: input.utm_medium,

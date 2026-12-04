@@ -4,6 +4,7 @@ import { h, fill } from '../dom';
 import { publicApi, clinicWhatsApp } from './config';
 import { addDays, cairoToDate, dateKey, fmt, fmtKey, fmtTime, today } from './time';
 import { BookingError, type Location, type PublicApi, type Slot, type VisitType } from './types';
+import { clinicFor } from '../../content/clinics';
 
 const WINDOW_DAYS = 56;
 
@@ -30,7 +31,9 @@ export async function initBooking() {
   let weekStart = today();
 
   const locName = (l: Location) => (lang === 'ar' ? l.name_ar : l.name_en);
-  const locAddr = (l: Location) => (lang === 'ar' ? l.address_ar : l.address_en);
+  const known = (l: Location) => (l.online ? undefined : clinicFor(`${l.name_en} ${l.name_ar}`));
+  const locAddr = (l: Location) => known(l)?.address[lang] ?? (lang === 'ar' ? l.address_ar : l.address_en);
+  const locMap = (l: Location) => known(l)?.map ?? l.map_url;
   const slotsFor = (locationId: string) => slots.filter((s) => s.location_id === locationId);
   const daySlots = (k: string) => (loc ? slotsFor(loc.id).filter((s) => dateKey(s.starts_at) === k) : []);
 
@@ -68,11 +71,12 @@ export async function initBooking() {
     fill(list, locations.map((l) => {
       const next = slotsFor(l.id)[0];
       const addr = locAddr(l);
-      return h('button', { type: 'button', class: 'loc' + (l.online ? ' loc--intl' : '') + (loc?.id === l.id ? ' is-selected' : ''), 'aria-pressed': String(loc?.id === l.id), onclick: () => pickLocation(l) },
+      const map = locMap(l);
+      return h('div', { class: 'loc-wrap' }, h('button', { type: 'button', class: 'loc' + (l.online ? ' loc--intl' : '') + (loc?.id === l.id ? ' is-selected' : ''), 'aria-pressed': String(loc?.id === l.id), onclick: () => pickLocation(l) },
         h('span', { class: 'loc-name' }, locName(l)),
         addr ? h('span', { class: 'loc-addr' }, addr) : null,
         h('span', { class: 'loc-next' + (next ? '' : ' none') }, next ? `${t.nextAvailable}: ${fmt(lang, next.starts_at, { weekday: 'long', day: 'numeric', month: 'short' })} · ${fmtTime(lang, next.starts_at)}` : t.noAvailability),
-      );
+      ), map ? h('a', { class: 'loc-map', href: map, target: '_blank', rel: 'noopener' }, t.openMap) : null);
     }));
   }
 
@@ -186,6 +190,10 @@ export async function initBooking() {
         how_heard: (fd.get('how_heard') as string) || null, ...a,
       });
       q('[data-ref]').textContent = res.ref;
+      const placeEl = q('[data-place]');
+      const pm = loc ? locMap(loc) : null;
+      placeEl.hidden = !loc || !!loc.online;
+      if (loc && !loc.online) fill(placeEl, h('span', {}, [locName(loc), locAddr(loc)].filter(Boolean).join(': ')), pm ? h('a', { href: pm, target: '_blank', rel: 'noopener' }, t.directions) : null);
       const tierEl = q('[data-tier-done]');
       tierEl.textContent = `${t.tierLabel}: ${tierText(chosen)}`;
       tierEl.classList.toggle('is-vip', chosen.tier === 'vip');

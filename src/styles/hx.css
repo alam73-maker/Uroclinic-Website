@@ -679,3 +679,10 @@ html { -webkit-tap-highlight-color: transparent; }
 .site-footer .socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; transition: background-color .2s, color .2s; }
 .site-footer .socials svg { fill: currentColor; }
 @media (hover: hover) { .site-footer .socials a:hover { background: #fff; color: var(--hx-deep); } }
+.site-footer .foot-clinics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.25rem; max-width: 820px; }
+.site-footer .foot-clinic p { margin: 0 0 .3rem; color: rgba(255,255,255,.72); font-size: .9375rem; line-height: 1.55; }
+.site-footer .foot-clinic .foot-clinic__name { color: #fff; font-weight: 650; font-size: 1rem; margin-bottom: .4rem; }
+.site-footer .foot-clinic .foot-clinic__hours { color: rgba(255,255,255,.55); font-size: .875rem; }
+.site-footer .foot-clinic a { display: inline-block; margin-top: .4rem; color: #9fd3d4; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.site-footer .foot-clinic a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .site-footer .foot-clinics { grid-template-columns: 1fr; gap: 1.5rem; } }

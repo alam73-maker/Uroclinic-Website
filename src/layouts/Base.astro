@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import { clinics } from '../content/clinics';
 import '../styles/global.css';
 import '../styles/hx.css';
 import Brand from '../components/Brand.astro';
@@ -90,6 +91,16 @@ const links = [
               <a href={href(lang, 'refunds')}>{t.footer.refunds}</a>
               <a href={href(lang, 'clinic')}>{t.footer.clinic}</a>
             </nav>
+          </div>
+          <div class="foot-clinics">
+            {clinics.map((c) => (
+              <div class="foot-clinic">
+                <p class="foot-clinic__name">{c.name[lang]}</p>
+                <p>{c.address[lang]}</p>
+                <p class="foot-clinic__hours">{c.hours[lang]}</p>
+                <a href={c.map} target="_blank" rel="noopener">{lang === 'ar' ? 'الموقع على خرائط جوجل' : 'Open in Google Maps'}</a>
+              </div>
+            ))}
           </div>
           <ul class="socials" aria-label={lang === 'ar' ? 'حسابات التواصل الاجتماعي' : 'Social media'}>
             {socialLinks.map((l) => (

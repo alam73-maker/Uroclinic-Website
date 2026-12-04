@@ -124,6 +124,7 @@ declare
   v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9+]', '', 'g');
   v_name text := btrim(regexp_replace(coalesce(p_name, ''), '[[:cntrl:]]', '', 'g'));
   v_ref text;
+  v_tries int := 0;
   v_active int;
 begin
   if v_phone ~ '^00[1-9]' then v_phone := '+' || substr(v_phone, 3); end if;
@@ -151,7 +152,8 @@ begin
   end if;
 
   loop
-    v_ref := 'UC-' || upper(substr(encode(gen_random_bytes(4), 'hex'), 1, 6));
+    v_tries := v_tries + 1;
+    v_ref := (case when v_tries > 40 then 10000 + floor(random() * 90000) else 1000 + floor(random() * 9000) end)::int::text;
     exit when not exists (select 1 from public.bookings b where b.ref = v_ref);
   end loop;
 
