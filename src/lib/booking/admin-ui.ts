@@ -267,7 +267,7 @@ export async function initAdmin() {
     const editable = st === 'open' || st === 'blocked';
     const cap = s.capacity ?? 1;
     return h('div', { class: `chip c-${st}${s.tier === 'vip' ? ' c-vip' : ''}` },
-      h('span', {}, fmtTime(lang, s.starts_at), ' ', h('span', { class: `tier-tag t-${s.tier ?? 'normal'}` }, s.tier === 'vip' ? b.tierVip : b.tierNormal)),
+      h('span', {}, h('span', { class: 'chip-time' }, fmtTime(lang, s.starts_at)), s.tier === 'vip' ? h('span', { class: 'tier-tag t-vip' }, b.tierVip) : null),
       h('span', { class: 'chip-st' }, st === 'blocked' ? a.slotStatus[st] : (s.booked ?? 0) > 0 ? a.bookedOf.replace('{n}', String(s.booked)).replace('{c}', String(cap)) : a.slotStatus[st]),
       editable ? h('span', { class: 'chip-acts' },
         h('button', { type: 'button', onclick: async () => { try { await api.setSlotStatus(s.id, st === 'open' ? 'blocked' : 'open'); await renderAvailability(); } catch (e) { fail(e); } } }, st === 'open' ? a.block : a.unblock),

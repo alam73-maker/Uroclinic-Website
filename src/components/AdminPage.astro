@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Brand from './Brand.astro';
-import Icon from './Icon.astro';
 import '../styles/admin.css';
 import { admin, href, altHref, ui, type Lang } from '../i18n/ui';
 
@@ -29,8 +28,8 @@ const t = ui[lang];
 
     <div class="container"><p class="demo-note" data-demo hidden>{a.demoNote}</p></div>
 
-    <section class="intro-split adm-login" data-login hidden>
-      <div class="intro-split__copy">
+    <section class="container adm-login" data-login hidden>
+      <div class="adm-login__card">
         <h1>{a.title}</h1>
         <p>{a.loginLead}</p>
         <form data-login-form>
@@ -41,20 +40,22 @@ const t = ui[lang];
         </form>
         <button class="btn" type="button" data-demo-signin hidden>{a.demoSignIn}</button>
       </div>
-      <div class="intro-split__media">
+      <div class="adm-login__media">
         <picture>
           <source srcset="/photos/consult-room.webp" type="image/webp" />
-          <img src="/photos/consult-room.jpg" alt="" width="1086" height="724" decoding="async" data-pos="patient-stories" />
+          <img src="/photos/consult-room.jpg" alt="" width="1086" height="724" decoding="async" />
         </picture>
-        <span class="tab intro-split__tab"><Icon name="doctor" /></span>
       </div>
     </section>
 
     <section class="adm-app" data-app hidden>
-      <div class="adm-head">
-        <div class="container">
-          <h1>{a.title}</h1>
-          <p>{a.appLead}</p>
+      <div class="container">
+        <div class="adm-hero">
+          <div class="adm-hero__copy">
+            <p class="adm-hero__kicker">{t.brandSub}</p>
+            <h1>{a.title}</h1>
+            <p>{a.appLead}</p>
+          </div>
           <nav class="adm-tabs" role="tablist">
             <button role="tab" type="button" data-tab="bookings" aria-selected="true">{a.tabs.bookings}<span class="badge" data-badge hidden></span></button>
             <button role="tab" type="button" data-tab="availability" aria-selected="false">{a.tabs.availability}</button>
